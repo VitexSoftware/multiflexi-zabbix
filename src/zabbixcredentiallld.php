@@ -43,7 +43,12 @@ if (null !== $mode) {
     $prototype = $credentialer->getCredentialType()?->getPrototype();
 
     if ($prototype instanceof checkableCredentialInterface) {
-        $result = $prototype->checkAvailability();
+        // Shared TTL cache when core provides it: a Zabbix item polling
+        // every credential must not probe the remote service each time
+        // (spoje#20887).
+        $result = class_exists('\\MultiFlexi\\CredentialAvailabilityCache')
+            ? (new \MultiFlexi\CredentialAvailabilityCache())->check($credentialer)
+            : $prototype->checkAvailability();
     } else {
         $result = CredentialAvailability::completenessFallback($credentialer->getFields());
     }

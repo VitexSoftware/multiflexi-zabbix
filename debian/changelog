@@ -1,3 +1,11 @@
+multiflexi-zabbix (2.4.7) trixie; urgency=medium
+
+  * multiflexi.credential.check reads the shared
+    CredentialAvailabilityCache (probe only after TTL) when core
+    provides it (spoje#20887).
+
+ -- vitex <info@vitexsoftware.cz>  Wed, 02 Dec 2026 22:12:32 +0100
+
 multiflexi-zabbix (2.4.6) trixie; urgency=medium
 
   * RunTemplate discovery: include every active RunTemplate, also when its
