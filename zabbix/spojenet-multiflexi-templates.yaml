@@ -1,0 +1,1682 @@
+'zabbix_export':
+  'version': '7.4'
+  'template_groups':
+  - 'uuid': 'c4fdede0d7044491aad16ac5e1a81c3b'
+    'name': 'SPOJENET'
+  - 'uuid': 'c1ae86d89ded41af865a2e7ae9d255ed'
+    'name': 'SPOJENET/MULTI'
+  - 'uuid': '7df96b18c230490a9a0a9e2307226338'
+    'name': 'Templates'
+  'host_groups':
+  - 'uuid': '7f8700bda7c24e518f3c58e6def9fdc6'
+    'name': 'DASHBOARD'
+  'templates':
+  - 'uuid': '28b5c19c3a824964af8f9d255a051146'
+    'template': 'SPOJENET - EASE-SYSTEM'
+    'name': 'SPOJENET - EASE-SYSTEM'
+    'description': 'obecný template pro monitoring aplikací napsaných v EaseFramework by Vitexsoftware'
+    'groups':
+    - 'name': 'SPOJENET'
+    - 'name': 'Templates'
+    'items':
+    - 'uuid': '5c63328f9bfa49b38034941b1ce964cc'
+      'name': 'Ease logs over API message'
+      'type': 'TRAP'
+      'key': 'ease.message'
+      'history': '30d'
+      'value_type': 'TEXT'
+      'preprocessing':
+      - 'type': 'MATCHES_REGEX'
+        'parameters':
+        - '"type":"error"'
+        'error_handler': 'DISCARD_VALUE'
+      'tags':
+      - 'tag': 'application'
+        'value': 'ease'
+    - 'uuid': '11f14d193c0a4cb0a770dc6ca254643f'
+      'name': 'ease.message.caller'
+      'type': 'DEPENDENT'
+      'key': 'ease.message.caller'
+      'history': '30d'
+      'value_type': 'TEXT'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.caller'
+      'master_item':
+        'key': 'ease.message'
+      'tags':
+      - 'tag': 'application'
+        'value': 'ease'
+    - 'uuid': '98065f12d7f74f83af84c8e200955512'
+      'name': 'ease.message.message'
+      'type': 'DEPENDENT'
+      'key': 'ease.message.message'
+      'history': '30d'
+      'value_type': 'TEXT'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.message'
+      'master_item':
+        'key': 'ease.message'
+      'tags':
+      - 'tag': 'application'
+        'value': 'ease'
+    - 'uuid': 'ca17a689ec7c4a079da136fcc7cc5a37'
+      'name': 'ease.message.type'
+      'type': 'DEPENDENT'
+      'key': 'ease.message.type'
+      'history': '30d'
+      'value_type': 'TEXT'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.type'
+      'master_item':
+        'key': 'ease.message'
+      'tags':
+      - 'tag': 'application'
+        'value': 'ease'
+    'tags':
+    - 'tag': 'author'
+      'value': 'SPOJENET'
+  - 'uuid': '859315f78f7f4d4fa7ab3d0df178761e'
+    'template': 'SPOJENET - MULTIFLEXI-APP-TEMPLATE-DISCOVERY 2.x'
+    'name': 'SPOJENET - MULTIFLEXI-APP-TEMPLATE-DISCOVERY 2.x'
+    'description': |
+      - aktuální template pro monitoring aplikací a jobů na multiflexi
+      - zabbix actions discovery
+      - subreg clients discovery
+    'templates':
+    - 'name': 'SPOJENET - EASE-SYSTEM'
+    'groups':
+    - 'name': 'SPOJENET'
+    - 'name': 'SPOJENET/MULTI'
+    - 'name': 'Templates'
+    'items':
+    - 'uuid': '3c5ed4b606fb48cc8a9bbfa8464d1276'
+      'name': 'multiflexi.appstatus'
+      'type': 'ZABBIX_ACTIVE'
+      'key': 'multiflexi.appstatus'
+      'value_type': 'TEXT'
+      'tags':
+      - 'tag': 'application'
+        'value': 'multiflexi'
+      - 'tag': 'multi'
+        'value': 'appstatus'
+    - 'uuid': '61efd18f03f14703a14e9981fb748559'
+      'name': 'apps'
+      'type': 'DEPENDENT'
+      'key': 'multiflexi.appstatus.apps'
+      'trends': '0'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.apps'
+      'master_item':
+        'key': 'multiflexi.appstatus'
+      'tags':
+      - 'tag': 'application'
+        'value': 'multiflexi'
+      - 'tag': 'multi'
+        'value': 'appstatus'
+    - 'uuid': '1a5de3780c6e452ca6e009e640405902'
+      'name': 'companies'
+      'type': 'DEPENDENT'
+      'key': 'multiflexi.appstatus.companies'
+      'trends': '0'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.companies'
+      'master_item':
+        'key': 'multiflexi.appstatus'
+      'tags':
+      - 'tag': 'application'
+        'value': 'multiflexi'
+      - 'tag': 'multi'
+        'value': 'appstatus'
+    - 'uuid': '70251505814248a3bf3269c265a89953'
+      'name': 'credentials'
+      'type': 'DEPENDENT'
+      'key': 'multiflexi.appstatus.credentials'
+      'trends': '0'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.credentials'
+      'master_item':
+        'key': 'multiflexi.appstatus'
+      'tags':
+      - 'tag': 'application'
+        'value': 'multiflexi'
+      - 'tag': 'multi'
+        'value': 'appstatus'
+    - 'uuid': '021b2510c4d1444fa2ad573d19f39a3c'
+      'name': 'database'
+      'type': 'DEPENDENT'
+      'key': 'multiflexi.appstatus.database'
+      'value_type': 'CHAR'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.database'
+      'master_item':
+        'key': 'multiflexi.appstatus'
+      'tags':
+      - 'tag': 'application'
+        'value': 'multiflexi'
+      - 'tag': 'multi'
+        'value': 'appstatus'
+    - 'uuid': '6e8d1f22e05d48df8234aedbc0bd2387'
+      'name': 'db-migration'
+      'type': 'DEPENDENT'
+      'key': 'multiflexi.appstatus.db-migration'
+      'value_type': 'CHAR'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$["db-migration"]'
+      'master_item':
+        'key': 'multiflexi.appstatus'
+      'tags':
+      - 'tag': 'application'
+        'value': 'multiflexi'
+      - 'tag': 'multi'
+        'value': 'appstatus'
+    - 'uuid': '81062455389342b8a4a948ae2709747a'
+      'name': 'encryption'
+      'type': 'DEPENDENT'
+      'key': 'multiflexi.appstatus.encryption'
+      'value_type': 'CHAR'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.encryption'
+      'master_item':
+        'key': 'multiflexi.appstatus'
+      'tags':
+      - 'tag': 'application'
+        'value': 'multiflexi'
+      - 'tag': 'multi'
+        'value': 'appstatus'
+    - 'uuid': 'a4804c1dba5648f6bd36c28f30cf9285'
+      'name': 'jobs'
+      'type': 'DEPENDENT'
+      'key': 'multiflexi.appstatus.jobs'
+      'value_type': 'CHAR'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.jobs'
+      'master_item':
+        'key': 'multiflexi.appstatus'
+      'tags':
+      - 'tag': 'application'
+        'value': 'multiflexi'
+      - 'tag': 'multi'
+        'value': 'appstatus'
+    - 'uuid': 'ce4d3902670745d3acbcb21b29d0c914'
+      'name': 'os'
+      'type': 'DEPENDENT'
+      'key': 'multiflexi.appstatus.os'
+      'value_type': 'CHAR'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.os'
+      'master_item':
+        'key': 'multiflexi.appstatus'
+      'tags':
+      - 'tag': 'application'
+        'value': 'multiflexi'
+      - 'tag': 'multi'
+        'value': 'appstatus'
+    - 'uuid': 'bebd8ba49d40414aad9443674e5ad046'
+      'name': 'php'
+      'type': 'DEPENDENT'
+      'key': 'multiflexi.appstatus.php'
+      'value_type': 'CHAR'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.php'
+      'master_item':
+        'key': 'multiflexi.appstatus'
+      'tags':
+      - 'tag': 'application'
+        'value': 'multiflexi'
+      - 'tag': 'multi'
+        'value': 'appstatus'
+    - 'uuid': 'bbfc56abe8684af187f8c1c09ed817c7'
+      'name': 'runtemplates'
+      'type': 'DEPENDENT'
+      'key': 'multiflexi.appstatus.runtemplates'
+      'trends': '0'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.runtemplates'
+      'master_item':
+        'key': 'multiflexi.appstatus'
+      'tags':
+      - 'tag': 'application'
+        'value': 'multiflexi'
+      - 'tag': 'multi'
+        'value': 'appstatus'
+    - 'uuid': '8bb5fa26a3694d6e9ec86208aa79c97e'
+      'name': 'scheduler'
+      'type': 'DEPENDENT'
+      'key': 'multiflexi.appstatus.scheduler'
+      'value_type': 'CHAR'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.scheduler'
+      'master_item':
+        'key': 'multiflexi.appstatus'
+      'tags':
+      - 'tag': 'application'
+        'value': 'multiflexi'
+      - 'tag': 'multi'
+        'value': 'appstatus'
+    - 'uuid': '0969f73c92624c81bcdbceaa50572e1e'
+      'name': 'telemetry'
+      'type': 'DEPENDENT'
+      'key': 'multiflexi.appstatus.telemetry'
+      'value_type': 'CHAR'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.telemetry'
+      'master_item':
+        'key': 'multiflexi.appstatus'
+      'tags':
+      - 'tag': 'application'
+        'value': 'multiflexi'
+      - 'tag': 'multi'
+        'value': 'appstatus'
+    - 'uuid': 'cb9611b6664b44a18845f186fdb15738'
+      'name': 'timestamp'
+      'type': 'DEPENDENT'
+      'key': 'multiflexi.appstatus.timestamp'
+      'value_type': 'CHAR'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.timestamp'
+      'master_item':
+        'key': 'multiflexi.appstatus'
+      'tags':
+      - 'tag': 'application'
+        'value': 'multiflexi'
+      - 'tag': 'multi'
+        'value': 'appstatus'
+    - 'uuid': 'f5f4f66cdc674289a39912f026b2c838'
+      'name': 'topics'
+      'type': 'DEPENDENT'
+      'key': 'multiflexi.appstatus.topics'
+      'trends': '0'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.topics'
+      'master_item':
+        'key': 'multiflexi.appstatus'
+      'tags':
+      - 'tag': 'application'
+        'value': 'multiflexi'
+      - 'tag': 'multi'
+        'value': 'appstatus'
+    - 'uuid': '63de8fcd7d47486aa38de3d423f253f7'
+      'name': 'user'
+      'type': 'DEPENDENT'
+      'key': 'multiflexi.appstatus.user'
+      'value_type': 'CHAR'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.user'
+      'master_item':
+        'key': 'multiflexi.appstatus'
+      'tags':
+      - 'tag': 'application'
+        'value': 'multiflexi'
+      - 'tag': 'multi'
+        'value': 'appstatus'
+    - 'uuid': '761691c980ef4645a51e1a9453471f51'
+      'name': 'version-cli'
+      'type': 'DEPENDENT'
+      'key': 'multiflexi.appstatus.version-cli'
+      'value_type': 'CHAR'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$["version-cli"]'
+      'master_item':
+        'key': 'multiflexi.appstatus'
+      'tags':
+      - 'tag': 'application'
+        'value': 'multiflexi'
+      - 'tag': 'multi'
+        'value': 'appstatus'
+    - 'uuid': '8ba8b78ffcac4e84b261bc45323d4e5b'
+      'name': 'subreg LLD- runtemplate over agent(active)'
+      'type': 'ZABBIX_ACTIVE'
+      'key': 'multiflexi.clients.subreg.lld'
+      'delay': '12h'
+      'value_type': 'TEXT'
+      'triggers':
+      - 'uuid': 'd50136df680549549a25d84bfcf174b4'
+        'expression': 'nodata(/SPOJENET - MULTIFLEXI-APP-TEMPLATE-DISCOVERY 2.x/multiflexi.clients.subreg.lld,{$RUN_TEMPLATE_LLD_INTERVAL})=1'
+        'name': 'Multi Subreg LLD is not running'
+        'priority': 'DISASTER'
+        'manual_close': 'YES'
+    - 'uuid': 'ea1e4204d090467c8577db5b523d0551'
+      'name': 'multiflexi LLD - job over zabbix trapper'
+      'type': 'ZABBIX_ACTIVE'
+      'key': 'multiflexi.job.lld'
+      'delay': '1h'
+      'history': '14d'
+      'value_type': 'TEXT'
+      'description': |
+        LLD pro monitoring Jobů
+        zasílá se při stavu : "phase":"created"
+
+        mointorovad se bude : "phase":"prepared"
+      'triggers':
+      - 'uuid': '62fa197735b544f2acb37ae3395f110b'
+        'expression': 'nodata(/SPOJENET - MULTIFLEXI-APP-TEMPLATE-DISCOVERY 2.x/multiflexi.job.lld,24h)=1'
+        'name': 'multiflexi Job LLD - No DATA for 24h'
+        'priority': 'HIGH'
+    - 'uuid': '16caf251ab8345ce8c993b5e36ea5da4'
+      'name': 'multiflexi.jobstatus'
+      'type': 'ZABBIX_ACTIVE'
+      'key': 'multiflexi.jobstatus'
+      'value_type': 'TEXT'
+      'tags':
+      - 'tag': 'application'
+        'value': 'multiflexi'
+      - 'tag': 'multi'
+        'value': 'jobstatus'
+    - 'uuid': '827f8b0b366e4c6ba784a7d5bea9ee1e'
+      'name': 'failed_jobs'
+      'type': 'DEPENDENT'
+      'key': 'multiflexi.jobstatus.failed_jobs'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.failed_jobs'
+      'master_item':
+        'key': 'multiflexi.jobstatus'
+      'tags':
+      - 'tag': 'application'
+        'value': 'multiflexi'
+      - 'tag': 'multi'
+        'value': 'jobstatus'
+    - 'uuid': '7001a120fc094fd58164e3c4ef88f9b5'
+      'name': 'queue_length'
+      'type': 'DEPENDENT'
+      'key': 'multiflexi.jobstatus.queue_length'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.queue_length'
+      'master_item':
+        'key': 'multiflexi.jobstatus'
+      'tags':
+      - 'tag': 'application'
+        'value': 'multiflexi'
+      - 'tag': 'multi'
+        'value': 'jobstatus'
+      'triggers':
+      - 'uuid': '95e25a96166244f7acc286b024ffc467'
+        'expression': 'last(/SPOJENET - MULTIFLEXI-APP-TEMPLATE-DISCOVERY 2.x/multiflexi.jobstatus.queue_length)>{$QUEUE_MAX}'
+        'name': 'Multiflexi queue'
+        'opdata': 'Multiflexi queue is too long'
+        'priority': 'HIGH'
+    - 'uuid': 'c34683babb404ae99c6b70b96010c7c1'
+      'name': 'repeated_jobs'
+      'type': 'DEPENDENT'
+      'key': 'multiflexi.jobstatus.repeated_jobs'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.repeated_jobs'
+      'master_item':
+        'key': 'multiflexi.jobstatus'
+      'tags':
+      - 'tag': 'application'
+        'value': 'multiflexi'
+      - 'tag': 'multi'
+        'value': 'jobstatus'
+    - 'uuid': '56357ce37fca48f18639a5a0d81db7c4'
+      'name': 'total_applications'
+      'type': 'DEPENDENT'
+      'key': 'multiflexi.jobstatus.total_applications'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.total_applications'
+      'master_item':
+        'key': 'multiflexi.jobstatus'
+      'tags':
+      - 'tag': 'application'
+        'value': 'multiflexi'
+      - 'tag': 'multi'
+        'value': 'jobstatus'
+    - 'uuid': 'f3b9ab68e45245edb42bbe4a56b696a7'
+      'name': 'total_jobs'
+      'type': 'DEPENDENT'
+      'key': 'multiflexi.jobstatus.total_jobs'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.total_jobs'
+      'master_item':
+        'key': 'multiflexi.jobstatus'
+      'tags':
+      - 'tag': 'application'
+        'value': 'multiflexi'
+      - 'tag': 'multi'
+        'value': 'jobstatus'
+    - 'uuid': 'eda6bb59658246a1b4304d417f004bc8'
+      'name': 'multiflexi LLD - runtemplate over agent (active)'
+      'type': 'ZABBIX_ACTIVE'
+      'key': 'multiflexi.runtemplate.lld'
+      'delay': '1h'
+      'value_type': 'TEXT'
+      'triggers':
+      - 'uuid': '4db0e5a9115446088c9671b93e9628a6'
+        'expression': 'nodata(/SPOJENET - MULTIFLEXI-APP-TEMPLATE-DISCOVERY 2.x/multiflexi.runtemplate.lld,{$RUN_TEMPLATE_LLD_INTERVAL})=1'
+        'name': 'Multi Apptemplate LLD is not running'
+        'priority': 'DISASTER'
+        'manual_close': 'YES'
+    'discovery_rules':
+    - 'uuid': '48fc868908ca4613868ef2f16fc39376'
+      'name': 'MULTIFLEXI zabbix actions discovery'
+      'type': 'ZABBIX_ACTIVE'
+      'key': 'multiflexi.action.lld'
+      'delay': '1h'
+      'lifetime': '48h'
+      'enabled_lifetime_type': 'DISABLE_AFTER'
+      'enabled_lifetime': '24h'
+      'item_prototypes':
+      - 'uuid': 'e7b23c002cde4ad9a4c9f864b77c8a82'
+        'name': 'job-action [{#COMPANY_NAME} {#APP_NAME} {#RUN_TEMPLATE_ID} {#ZABBIX_KEY_FAIL}]'
+        'type': 'TRAP'
+        'key': 'zabbix_action-[{#ZABBIX_KEY_FAIL}]'
+        'history': '14d'
+        'value_type': 'TEXT'
+        'tags':
+        - 'tag': 'application'
+          'value': 'multiflexi'
+        - 'tag': 'application'
+          'value': '[{#APPNAME}]'
+        - 'tag': 'company'
+          'value': '[{#COMPANY_NAME}]'
+        - 'tag': 'lld'
+          'value': 'multiflexi-zabbix-lld-actions'
+        - 'tag': 'runtemplate'
+          'value': '[{#RUN_TEMPLATE_ID}]'
+      - 'uuid': 'f53b8d3c7c4049c487e12a4c5bb8116f'
+        'name': 'job-action [{#COMPANY_NAME} {#APP_NAME} {#RUN_TEMPLATE_ID} {#ZABBIX_KEY_SUCCESS}]'
+        'type': 'TRAP'
+        'key': 'zabbix_action-[{#ZABBIX_KEY_SUCCESS}]'
+        'history': '14d'
+        'value_type': 'TEXT'
+        'tags':
+        - 'tag': 'application'
+          'value': 'multiflexi'
+        - 'tag': 'application'
+          'value': '[{#APPNAME}]'
+        - 'tag': 'company'
+          'value': '[{#COMPANY_NAME}]'
+        - 'tag': 'runtemplate'
+          'value': '[{#RUN_TEMPLATE_ID}]'
+        'trigger_prototypes':
+        - 'uuid': 'fa75cd2e30ac4a8ea9197fe29a51d3e7'
+          'expression': 'jsonpath(last(/SPOJENET - MULTIFLEXI-APP-TEMPLATE-DISCOVERY 2.x/zabbix_action-[{#ZABBIX_KEY_SUCCESS}]),"$.length()")>0'
+          'name': 'Unsent Invoice'
+          'status': 'DISABLED'
+          'priority': 'WARNING'
+          'manual_close': 'YES'
+          'tags':
+          - 'tag': 'application'
+            'value': 'Show Unsent'
+      'timeout': '600s'
+    - 'uuid': '9dbfa79969074f56bea73f61eea159be'
+      'name': 'MULTIFLEXI clients SUBREG'
+      'type': 'DEPENDENT'
+      'key': 'multiflexi.clients.subreg.lld.data'
+      'lifetime': '48h'
+      'enabled_lifetime_type': 'DISABLE_AFTER'
+      'enabled_lifetime': '24h'
+      'host_prototypes':
+      - 'uuid': 'f92ff0a815204966bf25b40374d893fd'
+        'host': '{#BILLING_NAME_SIMPLE} - {#USERNAME}'
+        'name': '{#BILLING_NAME_SIMPLE} - {#USERNAME}'
+        'inventory_mode': 'AUTOMATIC'
+        'group_links':
+        - 'group':
+            'name': 'DASHBOARD'
+        'group_prototypes':
+        - 'name': 'DASHBOARD/CLIENTS/{#BILLING_NAME}'
+        'templates':
+        - 'name': 'SPOJENET - MULTIFLEXI-CLIENTS-SUBREG'
+        'macros':
+        - 'macro': '{$USERNAME}'
+          'value': '{#USERNAME}'
+        'tags':
+        - 'tag': 'type'
+          'value': 'client'
+      'master_item':
+        'key': 'multiflexi.clients.subreg.lld'
+    - 'uuid': '45827d6ff21f4ff7ab0c713b8bafa9de'
+      'name': 'Multiflexi job LLD DATA'
+      'type': 'DEPENDENT'
+      'key': 'multiflexi.job.lld.data'
+      'host_prototypes':
+      - 'uuid': '3e2cf70e83554cc8b8375faae1a74d35'
+        'host': 'job_{#JOB_ID} - runtemplate_{#RUNTEMPLATE_ID}'
+        'name': 'job_{#JOB_ID} - runtemplate_{#RUNTEMPLATE_ID}'
+        'inventory_mode': 'AUTOMATIC'
+        'group_links':
+        - 'group':
+            'name': 'DASHBOARD'
+        'group_prototypes':
+        - 'name': 'DASHBOARD/MULTI/{#COMPANY_CODE}/{#RUNTEMPLATE_NAME}'
+        'templates':
+        - 'name': 'SPOJENET - MULTIFLEXI-JOBS-MONITORING'
+        'tags':
+        - 'tag': 'application'
+          'value': '{#APP_NAME}'
+        - 'tag': 'company'
+          'value': '{#COMPANY_NAME}'
+        - 'tag': 'runtemplate'
+          'value': '{#RUNTEMPLATE_ID}'
+        - 'tag': 'runtemplate_name'
+          'value': '{#RUNTEMPLATE_NAME}'
+      'master_item':
+        'key': 'multiflexi.job.lld'
+      'lld_macro_paths':
+      - 'lld_macro': '{#APP_ID}'
+        'path': '$.[*].APP_ID'
+      - 'lld_macro': '{#APP_NAME}'
+        'path': '$.[*].APP_NAME'
+      - 'lld_macro': '{#COMPANY_CODE}'
+        'path': '$.[*].COMPANY_CODE'
+      - 'lld_macro': '{#COMPANY_ID}'
+        'path': '$.[*].COMPANY_ID'
+      - 'lld_macro': '{#COMPANY_NAME}'
+        'path': '$.[*].COMPANY_NAME'
+      - 'lld_macro': '{#EXECUTOR}'
+        'path': '$.[*].EXECUTOR'
+      - 'lld_macro': '{#JOB_ID}'
+        'path': '$.[*].JOB_ID'
+      - 'lld_macro': '{#PHASE}'
+        'path': '$.[*].PHASE'
+      - 'lld_macro': '{#RUNTEMPLATE_ID}'
+        'path': '$.[*].RUNTEMPLATE_ID'
+      - 'lld_macro': '{#RUNTEMPLATE_NAME}'
+        'path': '$.[*].RUNTEMPLATE_NAME'
+    - 'uuid': '7bd3076dd75f47e3a2a6d4b6c7505f09'
+      'name': 'MULTIFLEXI applications template discovery'
+      'type': 'DEPENDENT'
+      'key': 'multiflexi.runtemplate.lld.data'
+      'lifetime': '48h'
+      'enabled_lifetime_type': 'DISABLE_AFTER'
+      'enabled_lifetime': '24h'
+      'item_prototypes':
+      - 'uuid': 'c6332567f6d04acbb9053c384ce6b1be'
+        'name': 'job [{#COMPANY_NAME} {#RUNTEMPLATE_NAME}] app_id'
+        'type': 'DEPENDENT'
+        'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-app_id]'
+        'history': '14d'
+        'trends': '0'
+        'preprocessing':
+        - 'type': 'JSONPATH'
+          'parameters':
+          - '$.app_id'
+        'master_item':
+          'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}]'
+        'tags':
+        - 'tag': 'application'
+          'value': 'multiflexi'
+        - 'tag': 'application'
+          'value': '[{#APP_NAME}]'
+        - 'tag': 'app_UUID'
+          'value': '{#APP_UUID}'
+        - 'tag': 'company'
+          'value': '[{#COMPANY_NAME}]'
+        - 'tag': 'interval'
+          'value': '{#INTERVAL}'
+        - 'tag': 'interval_seconds'
+          'value': '{#INTERVAL_SECONDS}'
+        - 'tag': 'runtemplate'
+          'value': '[{#RUNTEMPLATE}]'
+        - 'tag': 'runtemplate_name'
+          'value': '[{#RUNTEMPLATE_CODE}]'
+      - 'uuid': 'efe02c389e34428eba5d736bb8bb6369'
+        'name': 'job [{#COMPANY_NAME} {#RUNTEMPLATE_NAME}] app_name'
+        'type': 'DEPENDENT'
+        'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-app_name]'
+        'history': '14d'
+        'value_type': 'CHAR'
+        'preprocessing':
+        - 'type': 'JSONPATH'
+          'parameters':
+          - '$.app_name'
+        'master_item':
+          'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}]'
+        'tags':
+        - 'tag': 'application'
+          'value': 'multiflexi'
+        - 'tag': 'application'
+          'value': '[{#APP_NAME}]'
+        - 'tag': 'app_UUID'
+          'value': '{#APP_UUID}'
+        - 'tag': 'company'
+          'value': '[{#COMPANY_NAME}]'
+        - 'tag': 'interval'
+          'value': '{#INTERVAL}'
+        - 'tag': 'interval_seconds'
+          'value': '{#INTERVAL_SECONDS}'
+        - 'tag': 'runtemplate'
+          'value': '[{#RUNTEMPLATE}]'
+        - 'tag': 'runtemplate_name'
+          'value': '[{#RUNTEMPLATE_NAME}]'
+      - 'uuid': 'cd96470d1a3942d391d0aadd26c3f82c'
+        'name': 'job [{#COMPANY_NAME} {#RUNTEMPLATE_NAME}] begin in seconds'
+        'type': 'DEPENDENT'
+        'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-begin-in-seconds]'
+        'history': '14d'
+        'trends': '0'
+        'preprocessing':
+        - 'type': 'MATCHES_REGEX'
+          'parameters':
+          - '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
+          'error_handler': 'DISCARD_VALUE'
+        - 'type': 'JAVASCRIPT'
+          'parameters':
+          - |
+            if (!value || value === "null") {
+                return 0;
+            }
+
+            // ожидается: "2026-03-17 15:01:07"
+            var dt = value.replace(" ", "T");
+
+            // Zabbix JS поддерживает Date
+            var ts = Date.parse(dt);
+
+            if (isNaN(ts)) {
+                return 0;
+            }
+
+            // milliseconds → seconds
+            return Math.floor(ts / 1000);
+        'master_item':
+          'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-begin]'
+        'tags':
+        - 'tag': 'application'
+          'value': 'multiflexi'
+        - 'tag': 'application'
+          'value': '[{#APPNAME}]'
+        - 'tag': 'app_UUID'
+          'value': '{#APP_UUID}'
+        - 'tag': 'company'
+          'value': '[{#COMPANY_NAME}]'
+        - 'tag': 'interval'
+          'value': '{#INTERVAL}'
+        - 'tag': 'interval_seconds'
+          'value': '{#INTERVAL_SECONDS}'
+        - 'tag': 'runtemplate'
+          'value': '[{#RUNTEMPLATE}]'
+        - 'tag': 'runtemplate_name'
+          'value': '[{#RUNTEMPLATE_NAME}]'
+      - 'uuid': 'e4a6c95747614ab38a19a50d900b9c59'
+        'name': 'job [{#COMPANY_NAME} {#RUNTEMPLATE_NAME}] begin'
+        'type': 'DEPENDENT'
+        'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-begin]'
+        'history': '14d'
+        'value_type': 'CHAR'
+        'preprocessing':
+        - 'type': 'JSONPATH'
+          'parameters':
+          - '$.begin'
+          'error_handler': 'DISCARD_VALUE'
+        - 'type': 'MATCHES_REGEX'
+          'parameters':
+          - '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
+          'error_handler': 'DISCARD_VALUE'
+        'master_item':
+          'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}]'
+        'tags':
+        - 'tag': 'application'
+          'value': 'multiflexi'
+        - 'tag': 'application'
+          'value': '[{#APP_NAME}]'
+        - 'tag': 'app_UUID'
+          'value': '{#APP_UUID}'
+        - 'tag': 'company'
+          'value': '[{#COMPANY_NAME}]'
+        - 'tag': 'interval'
+          'value': '{#INTERVAL}'
+        - 'tag': 'interval_seconds'
+          'value': '{#INTERVAL_SECONDS}'
+        - 'tag': 'runtemplate'
+          'value': '[{#RUNTEMPLATE}]'
+        - 'tag': 'runtemplate_name'
+          'value': '[{#RUNTEMPLATE_NAME}]'
+      - 'uuid': '2527bd54c13545b3b2f775c3f67dfed8'
+        'name': 'job [{#COMPANY_NAME} {#RUNTEMPLATE_NAME}] company_code'
+        'type': 'DEPENDENT'
+        'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-company_code]'
+        'history': '14d'
+        'value_type': 'CHAR'
+        'preprocessing':
+        - 'type': 'JSONPATH'
+          'parameters':
+          - '$.company_code'
+        'master_item':
+          'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}]'
+        'tags':
+        - 'tag': 'application'
+          'value': 'multiflexi'
+        - 'tag': 'application'
+          'value': '[{#APP_NAME}]'
+        - 'tag': 'app_UUID'
+          'value': '{#APP_UUID}'
+        - 'tag': 'company'
+          'value': '[{#COMPANY_NAME}]'
+        - 'tag': 'interval'
+          'value': '{#INTERVAL}'
+        - 'tag': 'interval_seconds'
+          'value': '{#INTERVAL_SECONDS}'
+        - 'tag': 'runtemplate'
+          'value': '[{#RUNTEMPLATE}]'
+        - 'tag': 'runtemplate_name'
+          'value': '[{#RUNTEMPLATE_NAME}]'
+      - 'uuid': '906d7924844a44949017e8aff8e5cf3f'
+        'name': 'job [{#COMPANY_NAME} {#RUNTEMPLATE_NAME}] company_id'
+        'type': 'DEPENDENT'
+        'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-company_id]'
+        'history': '14d'
+        'trends': '0'
+        'preprocessing':
+        - 'type': 'JSONPATH'
+          'parameters':
+          - '$.company_id'
+        'master_item':
+          'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}]'
+        'tags':
+        - 'tag': 'application'
+          'value': 'multiflexi'
+        - 'tag': 'application'
+          'value': '[{#APP_NAME}]'
+        - 'tag': 'app_UUID'
+          'value': '{#APP_UUID}'
+        - 'tag': 'company'
+          'value': '[{#COMPANY_NAME}]'
+        - 'tag': 'interval'
+          'value': '{#INTERVAL}'
+        - 'tag': 'interval_seconds'
+          'value': '{#INTERVAL_SECONDS}'
+        - 'tag': 'runtemplate'
+          'value': '[{#RUNTEMPLATE}]'
+        - 'tag': 'runtemplate_name'
+          'value': '[{#RUNTEMPLATE_NAME}]'
+      - 'uuid': 'a7272da4b82a4c3a8ab8d102636e69fa'
+        'name': 'job [{#COMPANY_NAME} {#RUNTEMPLATE_NAME}] company_name'
+        'type': 'DEPENDENT'
+        'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-company_name]'
+        'history': '14d'
+        'value_type': 'CHAR'
+        'preprocessing':
+        - 'type': 'JSONPATH'
+          'parameters':
+          - '$.company_name'
+        'master_item':
+          'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}]'
+        'tags':
+        - 'tag': 'application'
+          'value': 'multiflexi'
+        - 'tag': 'application'
+          'value': '[{#APP_NAME}]'
+        - 'tag': 'app_UUID'
+          'value': '{#APP_UUID}'
+        - 'tag': 'company'
+          'value': '[{#COMPANY_NAME}]'
+        - 'tag': 'interval'
+          'value': '{#INTERVAL}'
+        - 'tag': 'interval_seconds'
+          'value': '{#INTERVAL_SECONDS}'
+        - 'tag': 'runtemplate'
+          'value': '[{#RUNTEMPLATE}]'
+        - 'tag': 'runtemplate_name'
+          'value': '[{#RUNTEMPLATE_NAME}]'
+      - 'uuid': 'd761660da5874ebcb4f649d0e9e69450'
+        'name': 'job [{#COMPANY_NAME} {#RUNTEMPLATE_NAME}] data'
+        'type': 'DEPENDENT'
+        'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-data]'
+        'history': '365d'
+        'value_type': 'TEXT'
+        'description': 'item to store operational DATA from the script'
+        'preprocessing':
+        - 'type': 'JSONPATH'
+          'parameters':
+          - '$.data'
+        'master_item':
+          'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}]'
+        'tags':
+        - 'tag': 'application'
+          'value': 'multiflexi'
+        - 'tag': 'application'
+          'value': '[{#APP_NAME}]'
+        - 'tag': 'app_UUID'
+          'value': '{#APP_UUID}'
+        - 'tag': 'company'
+          'value': '[{#COMPANY_NAME}]'
+        - 'tag': 'interval'
+          'value': '{#INTERVAL}'
+        - 'tag': 'interval_seconds'
+          'value': '{#INTERVAL_SECONDS}'
+        - 'tag': 'runtemplate'
+          'value': '[{#RUNTEMPLATE}]'
+        - 'tag': 'runtemplate_name'
+          'value': '[{#RUNTEMPLATE_NAME}]'
+      - 'uuid': '0a9e379abb9046c3827e0f5c4856b262'
+        'name': 'job [{#COMPANY_NAME} {#RUNTEMPLATE_NAME}] end in seconds'
+        'type': 'DEPENDENT'
+        'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-end-in-seconds]'
+        'history': '14d'
+        'trends': '0'
+        'preprocessing':
+        - 'type': 'MATCHES_REGEX'
+          'parameters':
+          - '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
+          'error_handler': 'DISCARD_VALUE'
+        - 'type': 'JAVASCRIPT'
+          'parameters':
+          - |
+            if (!value || value === "null") {
+                return 0;
+            }
+
+            // ожидается: "2026-03-17 15:01:07"
+            var dt = value.replace(" ", "T");
+
+            // Zabbix JS поддерживает Date
+            var ts = Date.parse(dt);
+
+            if (isNaN(ts)) {
+                return 0;
+            }
+
+            // milliseconds → seconds
+            return Math.floor(ts / 1000);
+        'master_item':
+          'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-end]'
+        'tags':
+        - 'tag': 'application'
+          'value': 'multiflexi'
+        - 'tag': 'application'
+          'value': '[{#APP_NAME}]'
+        - 'tag': 'app_UUID'
+          'value': '{#APP_UUID}'
+        - 'tag': 'company'
+          'value': '[{#COMPANY_NAME}]'
+        - 'tag': 'interval'
+          'value': '{#INTERVAL}'
+        - 'tag': 'interval_seconds'
+          'value': '{#INTERVAL_SECONDS}'
+        - 'tag': 'runtemplate'
+          'value': '[{#RUNTEMPLATE}]'
+        - 'tag': 'runtemplate_name'
+          'value': '[{#RUNTEMPLATE_NAME}]'
+      - 'uuid': '21029777118e4358bec82d8e04752431'
+        'name': 'job [{#COMPANY_NAME} {#RUNTEMPLATE_NAME}] end'
+        'type': 'DEPENDENT'
+        'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-end]'
+        'history': '14d'
+        'value_type': 'CHAR'
+        'preprocessing':
+        - 'type': 'JSONPATH'
+          'parameters':
+          - '$.end'
+          'error_handler': 'DISCARD_VALUE'
+        - 'type': 'MATCHES_REGEX'
+          'parameters':
+          - '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
+          'error_handler': 'DISCARD_VALUE'
+        'master_item':
+          'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}]'
+        'tags':
+        - 'tag': 'application'
+          'value': 'multiflexi'
+        - 'tag': 'application'
+          'value': '[{#APP_NAME}]'
+        - 'tag': 'app_UUID'
+          'value': '{#APP_UUID}'
+        - 'tag': 'company'
+          'value': '[{#COMPANY_NAME}]'
+        - 'tag': 'interval'
+          'value': '{#INTERVAL}'
+        - 'tag': 'interval_seconds'
+          'value': '{#INTERVAL_SECONDS}'
+        - 'tag': 'runtemplate'
+          'value': '[{#RUNTEMPLATE}]'
+        - 'tag': 'runtemplate_name'
+          'value': '[{#RUNTEMPLATE_NAME}]'
+      - 'uuid': '5058742d952e470a8f3a30213f6f777a'
+        'name': 'job [{#COMPANY_NAME} {#RUNTEMPLATE_NAME}] exitcode'
+        'type': 'DEPENDENT'
+        'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-exitcode]'
+        'history': '14d'
+        'trends': '0'
+        'preprocessing':
+        - 'type': 'JSONPATH'
+          'parameters':
+          - '$.exitcode'
+          'error_handler': 'DISCARD_VALUE'
+        - 'type': 'MATCHES_REGEX'
+          'parameters':
+          - '^\d+$'
+          'error_handler': 'DISCARD_VALUE'
+        - 'type': 'MULTIPLIER'
+          'parameters':
+          - '1'
+          'error_handler': 'DISCARD_VALUE'
+        'master_item':
+          'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}]'
+        'tags':
+        - 'tag': 'application'
+          'value': 'multiflexi'
+        - 'tag': 'application'
+          'value': '[{#APP_NAME}]'
+        - 'tag': 'app_UUID'
+          'value': '{#APP_UUID}'
+        - 'tag': 'company'
+          'value': '[{#COMPANY_NAME}]'
+        - 'tag': 'interval'
+          'value': '{#INTERVAL}'
+        - 'tag': 'interval_seconds'
+          'value': '{#INTERVAL_SECONDS}'
+        - 'tag': 'runtemplate'
+          'value': '[{#RUNTEMPLATE}]'
+        - 'tag': 'runtemplate_name'
+          'value': '[{#RUNTEMPLATE_NAME}]'
+      - 'uuid': '5b98a32a75b24ec590ecf6acd964b875'
+        'name': 'job [{#COMPANY_NAME} {#RUNTEMPLATE_NAME}] exitcode_char'
+        'type': 'DEPENDENT'
+        'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-exitcode_char]'
+        'history': '14d'
+        'value_type': 'CHAR'
+        'preprocessing':
+        - 'type': 'JSONPATH'
+          'parameters':
+          - '$.exitcode'
+        'master_item':
+          'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}]'
+        'tags':
+        - 'tag': 'application'
+          'value': 'multiflexi'
+        - 'tag': 'application'
+          'value': '[{#APP_NAME}]'
+        - 'tag': 'app_UUID'
+          'value': '{#APP_UUID}'
+        - 'tag': 'company'
+          'value': '[{#COMPANY_NAME}]'
+        - 'tag': 'interval'
+          'value': '{#INTERVAL}'
+        - 'tag': 'interval_seconds'
+          'value': '{#INTERVAL_SECONDS}'
+        - 'tag': 'runtemplate'
+          'value': '[{#RUNTEMPLATE}]'
+        - 'tag': 'runtemplate_name'
+          'value': '[{#RUNTEMPLATE_NAME}]'
+      - 'uuid': '2f0d950da66749648a8f85bee578f230'
+        'name': 'job [{#COMPANY_NAME} {#RUNTEMPLATE_NAME}] exitcode_description'
+        'type': 'DEPENDENT'
+        'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-exitcode_description]'
+        'history': '14d'
+        'value_type': 'TEXT'
+        'master_item':
+          'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}]'
+        'tags':
+        - 'tag': 'application'
+          'value': 'multiflexi'
+        - 'tag': 'application'
+          'value': '[{#APP_NAME}]'
+        - 'tag': 'app_UUID'
+          'value': '{#APP_UUID}'
+        - 'tag': 'company'
+          'value': '[{#COMPANY_NAME}]'
+        - 'tag': 'interval'
+          'value': '{#INTERVAL}'
+        - 'tag': 'interval_seconds'
+          'value': '{#INTERVAL_SECONDS}'
+        - 'tag': 'runtemplate'
+          'value': '[{#RUNTEMPLATE}]'
+        - 'tag': 'runtemplate_name'
+          'value': '[{#RUNTEMPLATE_NAME}]'
+      - 'uuid': '661fa0e8ff324cb7b08c8fd228d3eb72'
+        'name': 'job [{#COMPANY_NAME} {#RUNTEMPLATE_NAME}] interval'
+        'type': 'DEPENDENT'
+        'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-interval]'
+        'history': '14d'
+        'value_type': 'CHAR'
+        'preprocessing':
+        - 'type': 'JSONPATH'
+          'parameters':
+          - '$.interval'
+        'master_item':
+          'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}]'
+        'tags':
+        - 'tag': 'application'
+          'value': 'multiflexi'
+        - 'tag': 'application'
+          'value': '[{#APP_NAME}]'
+        - 'tag': 'app_UUID'
+          'value': '{#APP_UUID}'
+        - 'tag': 'company'
+          'value': '[{#COMPANY_NAME}]'
+        - 'tag': 'interval'
+          'value': '{#INTERVAL}'
+        - 'tag': 'interval_seconds'
+          'value': '{#INTERVAL_SECONDS}'
+        - 'tag': 'runtemplate'
+          'value': '[{#RUNTEMPLATE}]'
+        - 'tag': 'runtemplate_name'
+          'value': '[{#RUNTEMPLATE_NAME}]'
+      - 'uuid': '36f904c79a8c48e4bc2ac0d23dfe471d'
+        'name': 'job [{#COMPANY_NAME} {#RUNTEMPLATE_NAME}] interval_seconds'
+        'type': 'DEPENDENT'
+        'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-interval_seconds]'
+        'history': '14d'
+        'trends': '0'
+        'preprocessing':
+        - 'type': 'JSONPATH'
+          'parameters':
+          - '$.interval_seconds'
+        - 'type': 'MATCHES_REGEX'
+          'parameters':
+          - '^\d+$'
+          'error_handler': 'CUSTOM_VALUE'
+          'error_handler_params': '0'
+        'master_item':
+          'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}]'
+        'tags':
+        - 'tag': 'application'
+          'value': 'multiflexi'
+        - 'tag': 'application'
+          'value': '[{#APP_NAME}]'
+        - 'tag': 'app_UUID'
+          'value': '{#APP_UUID}'
+        - 'tag': 'company'
+          'value': '[{#COMPANY_NAME}]'
+        - 'tag': 'interval'
+          'value': '{#INTERVAL}'
+        - 'tag': 'interval_seconds'
+          'value': '{#INTERVAL_SECONDS}'
+        - 'tag': 'runtemplate'
+          'value': '[{#RUNTEMPLATE}]'
+        - 'tag': 'runtemplate_name'
+          'value': '[{#RUNTEMPLATE_NAME}]'
+        'trigger_prototypes':
+        - 'uuid': 'defddb2bd378408c954a25ae6c0a576c'
+          'expression': 'last(/SPOJENET - MULTIFLEXI-APP-TEMPLATE-DISCOVERY 2.x/job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-interval_seconds])<=0 and "{#INTERVAL}"<>"disabled"'
+          'name': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE_NAME}] The interval has not been set or has been set incorrectly'
+          'priority': 'WARNING'
+          'manual_close': 'YES'
+          'tags':
+          - 'tag': 'application'
+            'value': 'multi'
+        - 'uuid': 'a431327cbd1943a89898f7e3e988f140'
+          'expression': 'last(/SPOJENET - MULTIFLEXI-APP-TEMPLATE-DISCOVERY 2.x/job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-interval_seconds])< 0'
+          'name': 'job [{#COMPANY_NAME} {#RUNTEMPLATE_NAME}] interval_seconds not set'
+          'opdata': 'interval={ITEM.VALUE1}s'
+      - 'uuid': '526b43312ff14c9ca75f6f7c3466bd0c'
+        'name': 'job [{#COMPANY_NAME} {#RUNTEMPLATE_NAME}] job_id'
+        'type': 'DEPENDENT'
+        'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-job_id]'
+        'history': '14d'
+        'trends': '0'
+        'preprocessing':
+        - 'type': 'JSONPATH'
+          'parameters':
+          - '$.job_id'
+        'master_item':
+          'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}]'
+        'tags':
+        - 'tag': 'application'
+          'value': 'multiflexi'
+        - 'tag': 'application'
+          'value': '[{#APP_NAME}]'
+        - 'tag': 'app_UUID'
+          'value': '{#APP_UUID}'
+        - 'tag': 'company'
+          'value': '[{#COMPANY_NAME}]'
+        - 'tag': 'interval'
+          'value': '{#INTERVAL}'
+        - 'tag': 'interval_seconds'
+          'value': '{#INTERVAL_SECONDS}'
+        - 'tag': 'runtemplate'
+          'value': '[{#RUNTEMPLATE}]'
+        - 'tag': 'runtemplate_name'
+          'value': '[{#RUNTEMPLATE_NAME}]'
+      - 'uuid': '8396e37420d34a6283e22c803f8aea45'
+        'name': 'job [{#COMPANY_NAME} {#RUNTEMPLATE_NAME}] launched_by'
+        'type': 'DEPENDENT'
+        'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-launched_by]'
+        'history': '14d'
+        'value_type': 'CHAR'
+        'preprocessing':
+        - 'type': 'JSONPATH'
+          'parameters':
+          - '$.launched_by'
+        'master_item':
+          'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}]'
+        'tags':
+        - 'tag': 'application'
+          'value': 'multiflexi'
+        - 'tag': 'application'
+          'value': '[{#APP_NAME}]'
+        - 'tag': 'app_UUID'
+          'value': '{#APP_UUID}'
+        - 'tag': 'company'
+          'value': '[{#COMPANY_NAME}]'
+        - 'tag': 'interval'
+          'value': '{#INTERVAL}'
+        - 'tag': 'interval_seconds'
+          'value': '{#INTERVAL_SECONDS}'
+        - 'tag': 'runtemplate'
+          'value': '[{#RUNTEMPLATE}]'
+        - 'tag': 'runtemplate_name'
+          'value': '[{#RUNTEMPLATE_NAME}]'
+      - 'uuid': '3869f2c9915f460d90e2ef364e8311d7'
+        'name': 'job [{#COMPANY_NAME} {#RUNTEMPLATE_NAME}] launched_by_id'
+        'type': 'DEPENDENT'
+        'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-launched_by_id]'
+        'history': '14d'
+        'trends': '0'
+        'preprocessing':
+        - 'type': 'JSONPATH'
+          'parameters':
+          - '$.launched_by_id'
+        'master_item':
+          'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}]'
+        'tags':
+        - 'tag': 'application'
+          'value': 'multiflexi'
+        - 'tag': 'application'
+          'value': '[{#APP_NAME}]'
+        - 'tag': 'app_UUID'
+          'value': '{#APP_UUID}'
+        - 'tag': 'company'
+          'value': '[{#COMPANY_NAME}]'
+        - 'tag': 'interval'
+          'value': '{#INTERVAL}'
+        - 'tag': 'interval_seconds'
+          'value': '{#INTERVAL_SECONDS}'
+        - 'tag': 'runtemplate'
+          'value': '[{#RUNTEMPLATE}]'
+        - 'tag': 'runtemplate_name'
+          'value': '[{#RUNTEMPLATE_NAME}]'
+      - 'uuid': '2ea6e8a98de7476eb11b61e458223cab'
+        'name': 'job [{#COMPANY_NAME} {#RUNTEMPLATE_NAME}] phase'
+        'type': 'DEPENDENT'
+        'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-phase]'
+        'history': '14d'
+        'value_type': 'CHAR'
+        'preprocessing':
+        - 'type': 'JSONPATH'
+          'parameters':
+          - '$.phase'
+        'master_item':
+          'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}]'
+        'tags':
+        - 'tag': 'application'
+          'value': 'multiflexi'
+        - 'tag': 'application'
+          'value': '[{#APP_NAME}]'
+        - 'tag': 'app_UUID'
+          'value': '{#APP_UUID}'
+        - 'tag': 'company'
+          'value': '[{#COMPANY_NAME}]'
+        - 'tag': 'interval'
+          'value': '{#INTERVAL}'
+        - 'tag': 'interval_seconds'
+          'value': '{#INTERVAL_SECONDS}'
+        - 'tag': 'runtemplate'
+          'value': '[{#RUNTEMPLATE}]'
+        - 'tag': 'runtemplate_name'
+          'value': '[{#RUNTEMPLATE_NAME}]'
+      - 'uuid': 'a33d07828907428ca531fef0de76e32a'
+        'name': 'job [{#COMPANY_NAME} {#RUNTEMPLATE_NAME}] runtime'
+        'type': 'CALCULATED'
+        'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-runtime]'
+        'history': '14d'
+        'status': 'DISABLED'
+        'discover': 'NO_DISCOVER'
+        'units': 's'
+        'params': |
+          ("job-[\"{#COMPANY_CODE}\"-\"{#APP_CODE}\"-\"{#RUNTEMPLATE}\"-end-in-seconds]") -
+          ("job-[\"{#COMPANY_CODE}\"-\"{#APP_CODE}\"-\"{#RUNTEMPLATE}\"-begin-in-seconds]")
+        'tags':
+        - 'tag': 'application'
+          'value': 'multiflexi'
+        - 'tag': 'application'
+          'value': '[{#APPNAME}]'
+        - 'tag': 'app_UUID'
+          'value': '{#APP_UUID}'
+        - 'tag': 'interval'
+          'value': '{#INTERVAL}'
+        - 'tag': 'interval_seconds'
+          'value': '{#INTERVAL_SECONDS}'
+        - 'tag': 'runtemplate'
+          'value': '[{#RUNTEMPLATE}]'
+        - 'tag': 'runtemplate_name'
+          'value': '[{#RUNTEMPLATE_NAME}]'
+      - 'uuid': 'e07424e1d5ed4578803c9eb37b25a2d9'
+        'name': 'job [{#COMPANY_NAME} {#RUNTEMPLATE_NAME}] test'
+        'type': 'DEPENDENT'
+        'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-test]'
+        'history': '14d'
+        'value_type': 'CHAR'
+        'preprocessing':
+        - 'type': 'JSONPATH'
+          'parameters':
+          - '$.begin'
+          'error_handler': 'DISCARD_VALUE'
+        - 'type': 'MATCHES_REGEX'
+          'parameters':
+          - '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
+          'error_handler': 'DISCARD_VALUE'
+        'master_item':
+          'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-begin]'
+        'tags':
+        - 'tag': 'application'
+          'value': 'multiflexi'
+        - 'tag': 'application'
+          'value': '[{#APPNAME}]'
+        - 'tag': 'app_UUID'
+          'value': '{#APP_UUID}'
+        - 'tag': 'company'
+          'value': '[{#COMPANY_NAME}]'
+        - 'tag': 'interval'
+          'value': '{#INTERVAL}'
+        - 'tag': 'interval_seconds'
+          'value': '{#INTERVAL_SECONDS}'
+        - 'tag': 'runtemplate'
+          'value': '[{#RUNTEMPLATE}]'
+        - 'tag': 'runtemplate_name'
+          'value': '[{#RUNTEMPLATE_NAME}]'
+      - 'uuid': 'a756bb5963644a1ab5a4711de76311f4'
+        'name': 'job [{#COMPANY_NAME} {#RUNTEMPLATE_NAME}] version'
+        'type': 'DEPENDENT'
+        'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-version]'
+        'history': '14d'
+        'value_type': 'CHAR'
+        'preprocessing':
+        - 'type': 'JSONPATH'
+          'parameters':
+          - '$.version'
+        'master_item':
+          'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}]'
+        'tags':
+        - 'tag': 'application'
+          'value': 'multiflexi'
+        - 'tag': 'application'
+          'value': '[{#APPNAME}]'
+        - 'tag': 'app_UUID'
+          'value': '{#APP_UUID}'
+        - 'tag': 'company'
+          'value': '[{#COMPANY_NAME}]'
+        - 'tag': 'interval'
+          'value': '{#INTERVAL}'
+        - 'tag': 'interval_seconds'
+          'value': '{#INTERVAL_SECONDS}'
+        - 'tag': 'runtemplate'
+          'value': '[{#RUNTEMPLATE}]'
+        - 'tag': 'runtemplate_name'
+          'value': '[{#RUNTEMPLATE_NAME}]'
+      - 'uuid': '7945d68bea8d47878fc337dc3736e081'
+        'name': 'job [{#COMPANY_NAME} {#RUNTEMPLATE_NAME}]'
+        'type': 'TRAP'
+        'key': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}]'
+        'history': '14d'
+        'value_type': 'TEXT'
+        'tags':
+        - 'tag': 'application'
+          'value': 'multiflexi'
+        - 'tag': 'application'
+          'value': '[{#APP_NAME}]'
+        - 'tag': 'app_UUID'
+          'value': '{#APP_UUID}'
+        - 'tag': 'company'
+          'value': '[{#COMPANY_NAME}]'
+        - 'tag': 'interval'
+          'value': '{#INTERVAL}'
+        - 'tag': 'interval_seconds'
+          'value': '{#INTERVAL_SECONDS}'
+        - 'tag': 'runtemplate'
+          'value': '[{#RUNTEMPLATE}]'
+        - 'tag': 'runtemplate_name'
+          'value': '{#RUNTEMPLATE_NAME}'
+      'trigger_prototypes':
+      - 'uuid': '11f3ee2c3e3b4c6e9a84d49031dffa22'
+        'expression': |
+          change(/SPOJENET - MULTIFLEXI-APP-TEMPLATE-DISCOVERY 2.x/job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-begin-in-seconds])> (last(/SPOJENET - MULTIFLEXI-APP-TEMPLATE-DISCOVERY 2.x/job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-interval_seconds]) + 60)
+
+          and
+
+          last(/SPOJENET - MULTIFLEXI-APP-TEMPLATE-DISCOVERY 2.x/job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-interval_seconds]) > 0
+        'name': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE_NAME}]   - schedulled window skipped'
+        'opdata': 'Runtime window length={ITEM.VALUE1}s,  interval={ITEM.VALUE2}'
+        'priority': 'DISASTER'
+        'description': |
+          end-in-seconds > begin-in-seconds
+          and
+          end-in-seconds - begin-in-seconds > interval_seconds
+        'type': 'MULTIPLE'
+        'manual_close': 'YES'
+        'tags':
+        - 'tag': 'application'
+          'value': 'multi'
+      - 'uuid': 'f3c93e4a42f64eaf87d3d6fceaadab30'
+        'expression': 'last(/SPOJENET - MULTIFLEXI-APP-TEMPLATE-DISCOVERY 2.x/job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-exitcode])>0 and last(/SPOJENET - MULTIFLEXI-APP-TEMPLATE-DISCOVERY 2.x/job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-job_id])>=0'
+        'name': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE_NAME}]  exited with error'
+        'opdata': 'job-[{#COMPANY_CODE}-{#APPNAME_CODE}-{#RUNTEMPLATE}-exitcode] job-[{#COMPANY_CODE}-{#APPNAME_CODE}-{#RUNTEMPLATE}-job_id]'
+        'priority': 'DISASTER'
+        'manual_close': 'YES'
+        'tags':
+        - 'tag': 'application'
+          'value': 'Multi'
+      - 'uuid': '6112fe74c8ec42888714e259f34c22ae'
+        'expression': |
+          (now() - last(/SPOJENET - MULTIFLEXI-APP-TEMPLATE-DISCOVERY 2.x/job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-begin-in-seconds]))
+          > last(/SPOJENET - MULTIFLEXI-APP-TEMPLATE-DISCOVERY 2.x/job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-interval_seconds]) and last(/SPOJENET - MULTIFLEXI-APP-TEMPLATE-DISCOVERY 2.x/job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-begin-in-seconds])=0 and last(/SPOJENET - MULTIFLEXI-APP-TEMPLATE-DISCOVERY 2.x/job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-interval_seconds])>0
+        'recovery_mode': 'NONE'
+        'name': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE_NAME}] running too long (no end)'
+        'priority': 'DISASTER'
+        'type': 'MULTIPLE'
+        'tags':
+        - 'tag': 'application'
+          'value': 'multi'
+      - 'uuid': 'ad903e95265b4f42b16a692c97f63280'
+        'expression': "((last(/SPOJENET - MULTIFLEXI-APP-TEMPLATE-DISCOVERY 2.x/job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-end-in-seconds])- last(/SPOJENET - MULTIFLEXI-APP-TEMPLATE-DISCOVERY 2.x/job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-begin-in-seconds]))\n\n>\n\n((last(/SPOJENET - MULTIFLEXI-APP-TEMPLATE-DISCOVERY 2.x/job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-interval_seconds])* 0.1) * 1.2))\n\nand \n\nlast(/SPOJENET - MULTIFLEXI-APP-TEMPLATE-DISCOVERY 2.x/job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-interval_seconds])>0 \n\nand \n\n(last(/SPOJENET - MULTIFLEXI-APP-TEMPLATE-DISCOVERY 2.x/job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-end-in-seconds])> last(/SPOJENET - MULTIFLEXI-APP-TEMPLATE-DISCOVERY 2.x/job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE}-begin-in-seconds]))\n"
+        'name': 'job-[{#COMPANY_CODE}-{#APP_CODE}-{#RUNTEMPLATE_NAME}] runtime (10%interval_sec + 20%)'
+        'priority': 'DISASTER'
+        'type': 'MULTIPLE'
+        'manual_close': 'YES'
+        'tags':
+        - 'tag': 'application'
+          'value': 'multi'
+      'master_item':
+        'key': 'multiflexi.runtemplate.lld'
+      'lld_macro_paths':
+      - 'lld_macro': '{#JOB_INTERVAL}'
+        'path': '$.interval_seconds'
+    'tags':
+    - 'tag': 'application'
+      'value': 'multi'
+    - 'tag': 'author'
+      'value': 'SPOJENET'
+    - 'tag': 'service_url'
+      'value': '{$MULTIFLEXI_BASE_URL}/runtemplate.php?id={#RUNTEMPLATE}'
+    'macros':
+    - 'macro': '{$MAX_INTERVAL_MULTIPLER}'
+      'value': '1.2'
+      'description': 'Operiton *'
+    - 'macro': '{$QUEUE_MAX}'
+      'value': '200'
+      'description': 'Maximal queue length'
+    - 'macro': '{$RUN_TEMPLATE_LLD_INTERVAL}'
+      'value': '2h'
+      'description': 'Update interval'
+    'valuemaps':
+    - 'uuid': 'd27eb6311e8a4e03bf682e33cb8efa4b'
+      'name': '{#INTERVAL}'
+      'mappings':
+      - 'value': 'minutely'
+        'newvalue': '60'
+      - 'value': 'hourly'
+        'newvalue': '360'
+      - 'value': 'daily'
+        'newvalue': '8640'
+      - 'value': 'weekly'
+        'newvalue': '60480'
+  - 'uuid': '928a47441ab04e51a26cb9420b1295e9'
+    'template': 'SPOJENET - MULTIFLEXI-CLIENTS-SUBREG'
+    'name': 'SPOJENET - MULTIFLEXI-CLIENTS-SUBREG'
+    'groups':
+    - 'name': 'SPOJENET'
+    - 'name': 'SPOJENET/MULTI'
+    'items':
+    - 'uuid': '13eb51cb9727455dae40f3ff9fc54fa6'
+      'name': 'subreg_master_item'
+      'key': 'multiflexi.clients.subreg[{$USERNAME}]'
+      'delay': '60m'
+      'value_type': 'TEXT'
+      'description': 'za 60m e musí stihnout vyčíst všichni klienti ze subreg a jejich kredit'
+      'triggers':
+      - 'uuid': 'd56512296bda4a8d970b8e6439a66d2d'
+        'expression': 'nodata(/SPOJENET - MULTIFLEXI-CLIENTS-SUBREG/multiflexi.clients.subreg[{$USERNAME}],24h)=1'
+        'name': 'subreg master item - No DATA for 24 hours'
+        'priority': 'HIGH'
+      - 'uuid': '985df8916641460286af12f7ce326833'
+        'expression': 'find(/SPOJENET - MULTIFLEXI-CLIENTS-SUBREG/multiflexi.clients.subreg[{$USERNAME}],,, "PHP Fatal error")=1'
+        'name': 'subreg master item - PHP Fatal error'
+        'priority': 'HIGH'
+        'description': 'PHP script for reading SubAccounts data is returning PHP Fatal Error'
+        'manual_close': 'YES'
+    - 'uuid': '31e79cc74fa54e4089363e128875704a'
+      'name': 'subreg billing_country'
+      'type': 'DEPENDENT'
+      'key': 'subreg_billing_country'
+      'value_type': 'CHAR'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.billing_country'
+      'master_item':
+        'key': 'multiflexi.clients.subreg[{$USERNAME}]'
+    - 'uuid': '99c541956e6c4769851c85cc19c83bb9'
+      'name': 'subreg billing_name'
+      'type': 'DEPENDENT'
+      'key': 'subreg_billing_name'
+      'value_type': 'CHAR'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.billing_name'
+      'master_item':
+        'key': 'multiflexi.clients.subreg[{$USERNAME}]'
+    - 'uuid': 'f9320c00664243ac827b6c0a86173872'
+      'name': 'subreg billing_pc'
+      'type': 'DEPENDENT'
+      'key': 'subreg_billing_pc'
+      'value_type': 'CHAR'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.billing_pc'
+      'master_item':
+        'key': 'multiflexi.clients.subreg[{$USERNAME}]'
+    - 'uuid': 'ef86c02cd94d4b2c99db3d068db17ef9'
+      'name': 'subreg billing_street'
+      'type': 'DEPENDENT'
+      'key': 'subreg_billing_street'
+      'value_type': 'CHAR'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.billing_street'
+      'master_item':
+        'key': 'multiflexi.clients.subreg[{$USERNAME}]'
+    - 'uuid': '2e5ee1d4e9554beeb8e2bf7e79607530'
+      'name': 'subreg company_id'
+      'type': 'DEPENDENT'
+      'key': 'subreg_company_id'
+      'value_type': 'CHAR'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.company_id'
+      'master_item':
+        'key': 'multiflexi.clients.subreg[{$USERNAME}]'
+    - 'uuid': '1bf66cc6ec134cd493b9c55f622ea6cd'
+      'name': 'subreg company_vat'
+      'type': 'DEPENDENT'
+      'key': 'subreg_company_vat'
+      'value_type': 'CHAR'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.company_vat'
+      'master_item':
+        'key': 'multiflexi.clients.subreg[{$USERNAME}]'
+    - 'uuid': '041c4af4c8184c278e1989736bfa263e'
+      'name': 'subreg credit'
+      'type': 'DEPENDENT'
+      'key': 'subreg_credit'
+      'value_type': 'FLOAT'
+      'trends': '0'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.credit'
+      'master_item':
+        'key': 'multiflexi.clients.subreg[{$USERNAME}]'
+    - 'uuid': 'eccfa247c53f40a3834d6298dcc8369a'
+      'name': 'subreg currency'
+      'type': 'DEPENDENT'
+      'key': 'subreg_currency'
+      'value_type': 'CHAR'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.currency'
+      'master_item':
+        'key': 'multiflexi.clients.subreg[{$USERNAME}]'
+    - 'uuid': 'f32854addbb94857800222639222b484'
+      'name': 'subreg domains_count'
+      'type': 'DEPENDENT'
+      'key': 'subreg_domains_count'
+      'trends': '0'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.domains_count'
+      'master_item':
+        'key': 'multiflexi.clients.subreg[{$USERNAME}]'
+    - 'uuid': 'b253e68e4257400f8c23ab0408c3bf77'
+      'name': 'subreg email'
+      'type': 'DEPENDENT'
+      'key': 'subreg_email'
+      'value_type': 'CHAR'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.email'
+      'master_item':
+        'key': 'multiflexi.clients.subreg[{$USERNAME}]'
+    - 'uuid': '85db47460aa14fe2858b9a15c159ab28'
+      'name': 'subreg id'
+      'type': 'DEPENDENT'
+      'key': 'subreg_id'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.id'
+      'master_item':
+        'key': 'multiflexi.clients.subreg[{$USERNAME}]'
+    - 'uuid': '0100ff92ba3549c3b6d8135448d8351b'
+      'name': 'subreg last_login'
+      'type': 'DEPENDENT'
+      'key': 'subreg_last_login'
+      'value_type': 'CHAR'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.last_login'
+      'master_item':
+        'key': 'multiflexi.clients.subreg[{$USERNAME}]'
+    - 'uuid': 'e453a2c55e374c88bc8224a25dd26a8f'
+      'name': 'subreg name'
+      'type': 'DEPENDENT'
+      'key': 'subreg_name'
+      'value_type': 'CHAR'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.name'
+      'master_item':
+        'key': 'multiflexi.clients.subreg[{$USERNAME}]'
+    - 'uuid': 'a3828f90dcfd47cd9be6d2175299012a'
+      'name': 'subreg phone'
+      'type': 'DEPENDENT'
+      'key': 'subreg_phone'
+      'value_type': 'CHAR'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.phone'
+      'master_item':
+        'key': 'multiflexi.clients.subreg[{$USERNAME}]'
+    - 'uuid': 'b1477379172a4126a6395998cf8e8a5c'
+      'name': 'subreg username'
+      'type': 'DEPENDENT'
+      'key': 'subreg_username'
+      'value_type': 'CHAR'
+      'preprocessing':
+      - 'type': 'JSONPATH'
+        'parameters':
+        - '$.username'
+      'master_item':
+        'key': 'multiflexi.clients.subreg[{$USERNAME}]'
+    'tags':
+    - 'tag': 'author'
+      'value': 'SPOJENET'
+    'macros':
+    - 'macro': '{$LOW_CREDIT}'
+      'value': '300'
+      'description': 'low domain credit'
+    - 'macro': '{$NO_CREDIT}'
+      'value': '100'
+      'description': 'no domain will be renewed'
+  'triggers':
+  - 'uuid': '0c8c94d2d70441529c87ee3f46ed95f8'
+    'expression': 'last(/SPOJENET - EASE-SYSTEM/ease.message.type)="error" and length(last(/SPOJENET - EASE-SYSTEM/ease.message.message))>1 and nodata(/SPOJENET - EASE-SYSTEM/ease.message.type,1h)=0'
+    'name': 'EASE Error Message'
+    'event_name': 'EASE Error: {ITEM.VALUE2}'
+    'opdata': 'last: {ITEM.LASTVALUE2}'
+    'priority': 'HIGH'
+    'description': 'Single problem per host; auto-recovers when the last message is not an error or no EASE message arrived for 1h. Event name carries the first error message, operational data shows the latest one.'
+    'manual_close': 'YES'
+    'tags':
+    - 'tag': 'application'
+      'value': 'easeframework'
+  - 'uuid': '4a52502b16e94f159c92b2845446529e'
+    'expression': 'between(last(/SPOJENET - MULTIFLEXI-CLIENTS-SUBREG/subreg_credit),2,{$LOW_CREDIT})=1 and last(/SPOJENET - MULTIFLEXI-CLIENTS-SUBREG/subreg_domains_count)>=1'
+    'name': 'Low credit'
+    'priority': 'WARNING'
+    'manual_close': 'YES'
+  - 'uuid': '656fc82946db4f79af2af9becc852363'
+    'expression': 'last(/SPOJENET - MULTIFLEXI-CLIENTS-SUBREG/subreg_credit)<{$NO_CREDIT} and last(/SPOJENET - MULTIFLEXI-CLIENTS-SUBREG/subreg_domains_count)>=1'
+    'name': 'No credit'
+    'priority': 'AVERAGE'
+    'manual_close': 'YES'
+  'graphs':
+  - 'uuid': 'ff3dff6becba48af9ea58dda273da3dd'
+    'name': 'multiflexi.jobstatus.queue_length'
+    'width': '1900'
+    'graph_items':
+    - 'color': '1A7C11'
+      'calc_fnc': 'ALL'
+      'item':
+        'host': 'SPOJENET - MULTIFLEXI-APP-TEMPLATE-DISCOVERY 2.x'
+        'key': 'multiflexi.jobstatus.queue_length'

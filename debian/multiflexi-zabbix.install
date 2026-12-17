@@ -1,5 +1,6 @@
 zabbix/multiflexi.conf etc/zabbix/zabbix_agent2.d
 zabbix/multiflexi-template.xml usr/share/multiflexi/zabbix-templates
+zabbix/spojenet-multiflexi-templates.yaml usr/share/multiflexi/zabbix-templates
 
 
 src/*.php	/usr/share/multiflexi-zabbix

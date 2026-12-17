@@ -56,6 +56,28 @@ Tunable via two template macros: `{$CRED.AVAILABILITY.INTERVAL}` (default `5m`, 
 type with a macro context) and `{$CRED.AVAILABILITY.EXCLUDE}` (default `^$` i.e. excludes nothing - a
 regex against the credential type name to skip discovering it entirely).
 
+## Zabbix templates
+
+Both files are installed to `/usr/share/multiflexi/zabbix-templates`.
+
+| File | Contents |
+| --- | --- |
+| `zabbix/multiflexi-template.xml` | `MultiFlexi by Zabbix agent` |
+| `zabbix/spojenet-multiflexi-templates.yaml` | `SPOJENET - MULTIFLEXI-APP-TEMPLATE-DISCOVERY 2.x` (applications, RunTemplates and jobs) with its dependencies `SPOJENET - EASE-SYSTEM` and `SPOJENET - MULTIFLEXI-CLIENTS-SUBREG` |
+
+The two application templates share item keys (for example `multiflexi.appstatus`), so you cannot link
+both complete templates to one host. On hosts using the SPOJENET template, the linked
+`MultiFlexi by Zabbix agent` template contains only credential discovery.
+
+The SPOJENET templates also need:
+
+- the `{$MULTIFLEXI_BASE_URL}` macro set on the host (used for RunTemplate links),
+- the `multiflexi.clients.subreg*` UserParameters from the `multiflexi-subreg2abraflexi` package
+  (only for Subreg client monitoring).
+
+The YAML file is an export from Zabbix 7.4. Descriptions holding sample production data were removed.
+Re-export and review it after every change made in the Zabbix frontend.
+
 ## Configuration
 
 The package can be configured using the following environment variables:
