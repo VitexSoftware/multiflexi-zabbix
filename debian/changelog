@@ -1,3 +1,15 @@
+multiflexi-zabbix (2.4.8) trixie; urgency=medium
+
+  * Event Task monitoring: multiflexi.eventtask.lld discovers unfulfilled
+    event Tasks and multiflexi.eventtask.check[<id>] reports state, attempts
+    and last error.
+  * New template triggers: an event Task keeps failing
+    (attempts > {$MULTIFLEXI.EVENTTASK.ATTEMPTS.MAX}, default 5) or is dead.
+  * New value map MultiFlexi Event Task State and macro
+    {$MULTIFLEXI.EVENTTASK.ATTEMPTS.MAX}.
+
+ -- vitex <info@vitexsoftware.cz>  Sun, 20 Dec 2026 12:35:03 +0100
+
 multiflexi-zabbix (2.4.7) trixie; urgency=medium
 
   * multiflexi.credential.check reads the shared

@@ -7,6 +7,7 @@ src/*.php	/usr/share/multiflexi-zabbix
 
 src/MultiFlexi/Zabbix/*.php usr/lib/multiflexi-zabbix/MultiFlexi/Zabbix/
 src/MultiFlexi/Zabbix/Exception/*.php usr/lib/multiflexi-zabbix/MultiFlexi/Zabbix/Exception/
+src/MultiFlexi/Zabbix/Lld/*.php usr/lib/multiflexi-zabbix/MultiFlexi/Zabbix/Lld/
 src/MultiFlexi/Zabbix/Request/*.php usr/lib/multiflexi-zabbix/MultiFlexi/Zabbix/Request/
 src/MultiFlexi/ZabbixSender.php usr/lib/multiflexi-zabbix/MultiFlexi/
 src/MultiFlexi/CredentialAvailability.php usr/lib/multiflexi-zabbix/MultiFlexi/

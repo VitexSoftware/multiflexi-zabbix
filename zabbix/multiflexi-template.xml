@@ -310,6 +310,124 @@ RunTemplate ID: {#RUNTEMPLATE}</description>
                     <lifetime>3d</lifetime>
                     <description>Discovers scheduled jobs and tasks</description>
                 </discovery_rule>
+                <!-- Event Task Discovery -->
+                <discovery_rule>
+                    <uuid>b8785a7ca42a4e66b5c23a052dddcea5</uuid>
+                    <name>MultiFlexi: Event Task Discovery</name>
+                    <type>ZABBIX_ACTIVE</type>
+                    <key>multiflexi.eventtask.lld</key>
+                    <delay>5m</delay>
+                    <lifetime>1d</lifetime>
+                    <description>Discovers event-driven Tasks (paid orders, webhooks) that are not fulfilled yet. An event Task has no successor window, so it is retried until it succeeds - a high attempt count means the obligation keeps failing and needs attention.</description>
+                    <item_prototypes>
+                        <item_prototype>
+                            <uuid>c234e34f1c2640aca9b47ac0ed832698</uuid>
+                            <name>Event Task {#TASK_ID} ({#RUNTEMPLATE_NAME}): Status</name>
+                            <type>ZABBIX_ACTIVE</type>
+                            <key>multiflexi.eventtask.check[{#TASK_ID}]</key>
+                            <delay>5m</delay>
+                            <history>7d</history>
+                            <trends>0</trends>
+                            <value_type>TEXT</value_type>
+                            <description>Full status of event Task {#TASK_ID} as JSON: state, attempts, last error, age. Polled once per cycle; the State, Attempts and Last error items below are derived from it via JSONPath preprocessing.</description>
+                        </item_prototype>
+                        <item_prototype>
+                            <uuid>fe599de943934aef827f1fd4715c204e</uuid>
+                            <name>Event Task {#TASK_ID} ({#RUNTEMPLATE_NAME}): Attempts</name>
+                            <type>DEPENDENT</type>
+                            <key>multiflexi.eventtask.attempts[{#TASK_ID}]</key>
+                            <history>7d</history>
+                            <trends>30d</trends>
+                            <value_type>UNSIGNED</value_type>
+                            <description>Number of attempts of event Task {#TASK_ID} (RunTemplate {#RUNTEMPLATE_NAME}, invoice {#INVOICE_ID}).</description>
+                            <preprocessing>
+                                <step>
+                                    <type>JSONPATH</type>
+                                    <parameters>
+                                        <parameter>$.attempts</parameter>
+                                    </parameters>
+                                </step>
+                            </preprocessing>
+                            <master_item>
+                                <key>multiflexi.eventtask.check[{#TASK_ID}]</key>
+                            </master_item>
+                        </item_prototype>
+                        <item_prototype>
+                            <uuid>2caae2545bdc410abb54f3e9174f54a7</uuid>
+                            <name>Event Task {#TASK_ID} ({#RUNTEMPLATE_NAME}): State</name>
+                            <type>DEPENDENT</type>
+                            <key>multiflexi.eventtask.state[{#TASK_ID}]</key>
+                            <history>7d</history>
+                            <trends>30d</trends>
+                            <value_type>UNSIGNED</value_type>
+                            <description>State of event Task {#TASK_ID} (0=Open, 1=Running, 2=Failed, 3=Dead).</description>
+                            <valuemap>
+                                <name>MultiFlexi Event Task State</name>
+                            </valuemap>
+                            <preprocessing>
+                                <step>
+                                    <type>JSONPATH</type>
+                                    <parameters>
+                                        <parameter>$.state_code</parameter>
+                                    </parameters>
+                                </step>
+                            </preprocessing>
+                            <master_item>
+                                <key>multiflexi.eventtask.check[{#TASK_ID}]</key>
+                            </master_item>
+                        </item_prototype>
+                        <item_prototype>
+                            <uuid>fa429c2739f14c389dc0817f7974a7f1</uuid>
+                            <name>Event Task {#TASK_ID} ({#RUNTEMPLATE_NAME}): Last error</name>
+                            <type>DEPENDENT</type>
+                            <key>multiflexi.eventtask.last_error[{#TASK_ID}]</key>
+                            <history>7d</history>
+                            <trends>0</trends>
+                            <value_type>TEXT</value_type>
+                            <description>Last error recorded for event Task {#TASK_ID}.</description>
+                            <preprocessing>
+                                <step>
+                                    <type>JSONPATH</type>
+                                    <parameters>
+                                        <parameter>$.last_error</parameter>
+                                    </parameters>
+                                </step>
+                            </preprocessing>
+                            <master_item>
+                                <key>multiflexi.eventtask.check[{#TASK_ID}]</key>
+                            </master_item>
+                        </item_prototype>
+                    </item_prototypes>
+                    <trigger_prototypes>
+                        <trigger_prototype>
+                            <uuid>43e5cdc0359b4497bbb7ad41ee2fc5aa</uuid>
+                            <expression>last(/MultiFlexi by Zabbix agent/multiflexi.eventtask.attempts[{#TASK_ID}])&gt;{$MULTIFLEXI.EVENTTASK.ATTEMPTS.MAX}</expression>
+                            <name>{#COMPANY_NAME} - {#RUNTEMPLATE_NAME}: event Task {#TASK_ID} keeps failing</name>
+                            <priority>WARNING</priority>
+                            <description>Event Task {#TASK_ID} of RunTemplate {#RUNTEMPLATE_NAME} ({#APP_NAME}) has more than {$MULTIFLEXI.EVENTTASK.ATTEMPTS.MAX} attempts.
+
+Company: {#COMPANY_NAME} ({#COMPANY_CODE})
+Invoice: {#INVOICE_ID}
+Customer: {#ABRAFLEXI_CUSTOMER}
+Task state: {#TASK_STATE}
+
+The Task is an obligation without a successor window (e.g. a paid order whose provisioning keeps failing), so it is retried until it succeeds. Check the Last error item and the MultiFlexi job log; use `multiflexi-cli task:retry --id {#TASK_ID}` after fixing the cause if the Task was given up.</description>
+                        </trigger_prototype>
+                        <trigger_prototype>
+                            <uuid>f1eb77d15a574a68abe7e5ec1fd33213</uuid>
+                            <expression>last(/MultiFlexi by Zabbix agent/multiflexi.eventtask.state[{#TASK_ID}])=3</expression>
+                            <name>{#COMPANY_NAME} - {#RUNTEMPLATE_NAME}: event Task {#TASK_ID} is dead</name>
+                            <priority>HIGH</priority>
+                            <description>Event Task {#TASK_ID} of RunTemplate {#RUNTEMPLATE_NAME} is dead: it exhausted its retry budget or was given up and needs a human.
+
+Company: {#COMPANY_NAME} ({#COMPANY_CODE})
+Invoice: {#INVOICE_ID}
+Customer: {#ABRAFLEXI_CUSTOMER}
+
+Re-open it with `multiflexi-cli task:retry --id {#TASK_ID}` once the cause is fixed.</description>
+                        </trigger_prototype>
+                    </trigger_prototypes>
+                </discovery_rule>
                 <!-- Action Discovery -->
                 <discovery_rule>
                     <uuid>1dc6bbc73fd84012961476f160c723c2</uuid>
@@ -514,6 +632,11 @@ The problem clears on its own once no failure was reported for the whole window.
                     <description>MultiFlexi web interface URL</description>
                 </macro>
                 <macro>
+                    <macro>{$MULTIFLEXI.EVENTTASK.ATTEMPTS.MAX}</macro>
+                    <value>5</value>
+                    <description>Number of attempts of an event Task after which the "keeps failing" trigger fires. Event Tasks are retried until they succeed, so raise this for a service with long outages rather than for a slow one.</description>
+                </macro>
+                <macro>
                     <macro>{$CRED.AVAILABILITY.INTERVAL}</macro>
                     <value>5m</value>
                     <description>Default polling interval for credential availability checks (multiflexi.credential.check[*]). Override per credential type with a macro context, e.g. {$CRED.AVAILABILITY.INTERVAL:"RaiffeisenBank"} = 30m, for services with tight API rate limits - no template/code change needed.</description>
@@ -584,6 +707,32 @@ The problem clears on its own once no failure was reported for the whole window.
                         </mapping>
                         <mapping>
                             <value>4</value>
+                            <newvalue>Unknown</newvalue>
+                        </mapping>
+                    </mappings>
+                </valuemap>
+                <valuemap>
+                    <uuid>ead708dfd0874678817dd1963928eab4</uuid>
+                    <name>MultiFlexi Event Task State</name>
+                    <mappings>
+                        <mapping>
+                            <value>0</value>
+                            <newvalue>Open</newvalue>
+                        </mapping>
+                        <mapping>
+                            <value>1</value>
+                            <newvalue>Running</newvalue>
+                        </mapping>
+                        <mapping>
+                            <value>2</value>
+                            <newvalue>Failed</newvalue>
+                        </mapping>
+                        <mapping>
+                            <value>3</value>
+                            <newvalue>Dead</newvalue>
+                        </mapping>
+                        <mapping>
+                            <value>9</value>
                             <newvalue>Unknown</newvalue>
                         </mapping>
                     </mappings>

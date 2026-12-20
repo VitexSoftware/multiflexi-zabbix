@@ -1,0 +1,2 @@
+#!/bin/sh
+php -q -f /usr/share/multiflexi-zabbix/zabbixeventtask.php -- $@

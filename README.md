@@ -28,6 +28,8 @@ install/upgrade to pick them up.
 | `multiflexi.schedule.stale` | `multiflexi-cli run-template:stale --format=json --tolerance-hours=6` | RunTemplates whose `next_schedule` is stuck in the past (silently dropped out of the cron rotation) |
 | `multiflexi.company.lld` | `multiflexi-zabbix-lld-company` | LLD: discovers companies/tenants |
 | `multiflexi.job.lld` | `multiflexi-zabbix-lld-tasks` | LLD: discovers scheduled tasks/jobs |
+| `multiflexi.eventtask.lld` | `multiflexi-zabbix-lld-event-tasks` | LLD: discovers unfulfilled event Tasks (paid orders, webhooks) |
+| `multiflexi.eventtask.check[*]` | `multiflexi-zabbix-event-task <id>` | Per-task status: state, attempts, last error |
 | `multiflexi.runtemplate.lld[*]` | `multiflexi-zabbix-lld` | LLD: discovers RunTemplates for a company |
 | `multiflexi.action.lld` | `multiflexi-zabbix-lld-actions` | LLD: discovers RunTemplates with a Zabbix action configured |
 | `multiflexi.credential.lld` | `multiflexi-zabbix-lld-credentials` | LLD: discovers every credential |
@@ -37,6 +39,14 @@ Full field-by-field breakdown of each check's JSON output, the template's item/t
 how to import and link the template: see
 [Zabbix Integration](https://multiflexi.readthedocs.io/en/latest/integrations/zabbix.html) in the
 MultiFlexi docs.
+
+### Event Task monitoring
+
+Event Tasks (a paid order, a webhook) have no successor window: they are retried until they succeed.
+`multiflexi.eventtask.lld` discovers unfulfilled event Tasks and the template derives their state,
+attempt count and last error from `multiflexi.eventtask.check[<id>]`. A trigger fires when the attempt
+count exceeds `{$MULTIFLEXI.EVENTTASK.ATTEMPTS.MAX}` (default `5`) or when a Task is dead and needs a
+human. Re-open a given-up Task with `multiflexi-cli task:retry --id <id>`.
 
 ### Credential availability monitoring
 
